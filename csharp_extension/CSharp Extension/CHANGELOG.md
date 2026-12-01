@@ -2,6 +2,10 @@
 
 ## [x.x.x] - xx.xx-xxxx
 
+### Added
+
+- New [ReflectionError] class to handle reflection errors in a more structured way. 
+
 ### Changed
 
 Some features have been changed or improved.
