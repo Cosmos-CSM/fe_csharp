@@ -5,6 +5,7 @@
 ### Added
 
 - New [ReflectionError] class to handle reflection errors in a more structured way. 
+- New [Constants] strucs was added for common hardcoded strings.
 
 ### Changed
 
