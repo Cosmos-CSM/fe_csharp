@@ -53,6 +53,11 @@ public enum ReflectionErrorEvents {
     ///     Generic framework-level reflection failure not covered by the other specific events.
     /// </summary>
     FRAMEWORK,
+
+    /// <summary>
+    ///     Generic reflection failure not covered by the other specific events, potentially due to user code or external factors.
+    /// </summary>
+    REFLECTION,
 }
 
 /// <summary>
@@ -64,6 +69,9 @@ public class ReflectionError
     /// <summary>
     ///     Creates a new instance.
     /// </summary>
+    /// <param name="event">
+    ///     exception trigger event.
+    /// </param>
     /// <param name="message">
     ///     Exception description message.
     /// </param>
@@ -76,7 +84,7 @@ public class ReflectionError
     /// <param name="data">
     ///     Internal debugging exception data.
     /// </param>
-    public ReflectionError(string message, Exception? reflectionException = null, ErrorFeedback[]? feedback = null, IDictionary<string, object?>? data = null)
-        : base(message, ReflectionErrorEvents.FRAMEWORK, reflectionException, feedback ?? [], data ?? new Dictionary<string, object?>()) {
+    public ReflectionError(string message, Exception? reflectionException = null, ErrorFeedback[]? feedback = null, IDictionary<string, object?>? data = null, ReflectionErrorEvents @event = ReflectionErrorEvents.REFLECTION)
+        : base(message, @event, reflectionException, feedback ?? [], data ?? new Dictionary<string, object?>()) {
     }
 }
