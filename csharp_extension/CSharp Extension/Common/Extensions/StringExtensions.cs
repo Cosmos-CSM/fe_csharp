@@ -23,24 +23,17 @@ public static partial class StringExtensions {
     /// <param name="replacements"> A dictionary containing the tokens and their corresponding replacement values. </param>
     /// <returns> The text with the tokens replaced by their corresponding values. </returns>
     public static string ReplaceTokens(this string text, IDictionary<string, string> replacements) {
-        
-        if (string.IsNullOrEmpty(text) || replacements.Count == 0)
+
+        if (string.IsNullOrWhiteSpace(text) || replacements.Count == 0)
             return text;
 
-        foreach (KeyValuePair<string, string> replacement in replacements) {
+        return TokenRegex().Replace(text, match => {
+            return replacements.TryGetValue(
+                match.Value,
+                out string? value)
+                ? value ?? string.Empty
+                : match.Value;
+        });
 
-            if (string.IsNullOrEmpty(replacement.Key))
-                continue;
-
-            return TokenRegex().Replace(text, match => {
-                    return replacements.TryGetValue(
-                        match.Value,
-                        out string? value)
-                        ? value ?? string.Empty
-                        : match.Value;
-                });
-        }
-
-        return text;
     }
 }
