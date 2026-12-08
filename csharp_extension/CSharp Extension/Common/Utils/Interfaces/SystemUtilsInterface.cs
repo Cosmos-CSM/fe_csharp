@@ -17,16 +17,19 @@ public interface ISystemUtils {
     string? GetVar(string varKey, EnvironmentVariableTarget target = EnvironmentVariableTarget.Process);
 
     /// <summary>
-    ///     Gets a variable from all the available environemnt targets, using the following order: 1. Machine, 2. User, 3. Process.
+    ///     Gets a variable from all the available environment targets, using the following order: 1. Machine, 2. User, 3. Process.
     ///     If it doesn't get a value will fallback to the next available target, until it gets a value.
     /// </summary>
     /// <param name="varKey">
     ///     Variable key.
     /// </param>
+    /// <param name="target">
+    ///     Output parameter that will hold the target where the variable if was found.
+    /// </param>
     /// <returns>
-    ///     Target and value string tuple if found, otherwise null.
+    ///     The variable and target value if it was found, otherwise null.
     /// </returns>
-    (string target, string value)? GetGlobalVar(string varKey);
+    string? GetGlobalVar(string varKey, out string? target);
 
     /// <summary>
     ///     Sets a system environment variable.

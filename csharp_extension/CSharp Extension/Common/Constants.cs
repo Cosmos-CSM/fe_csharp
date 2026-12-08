@@ -1,4 +1,4 @@
-﻿namespace CSharp_Extension;
+﻿namespace CSharp_Extension.Common;
 
 
 /// <summary>

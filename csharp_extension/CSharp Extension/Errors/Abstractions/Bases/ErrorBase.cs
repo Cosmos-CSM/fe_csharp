@@ -1,4 +1,4 @@
-﻿using CSharp_Extension;
+﻿using CSharp_Extension.Common;
 using CSharp_Extension.Errors.Abstractions.Interfaces;
 using CSharp_Extension.Errors.Models;
 

@@ -1,4 +1,4 @@
-﻿using CSharp_Extension;
+﻿using CSharp_Extension.Common;
 using CSharp_Extension.Common.Utils;
 using CSharp_Extension.Common.Utils.Interfaces;
 
@@ -101,10 +101,10 @@ public class SystemUtils_UnitTests {
         _systemUtils.SetVar(_varKey, expectedValue, EnvironmentVariableTarget.User);
         _systemUtils.SetVar(_varKey, "PROCESS_VAR", EnvironmentVariableTarget.Process);
 
-        (string target, string value) = _systemUtils.GetGlobalVar(_varKey)!.Value;
+        string? value = _systemUtils.GetGlobalVar(_varKey, out string? targetVar);
 
         Assert.Equal(expectedValue, value);
-        Assert.Equal(expectedTarget, target);
+        Assert.Equal(expectedTarget, targetVar);
 
     }
 }

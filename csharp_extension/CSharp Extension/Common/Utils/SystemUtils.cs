@@ -27,7 +27,7 @@ public enum SystemEnvs {
 }
 
 /// <summary>
-///     Represents the possible exception throwing events for <see cref="ISystemUtils"/>.
+///     Represents the possible exception throwing events for <see cref="XSystemUtils"/>.
 /// </summary>
 public enum XSystemUtilsEvents {
     /// <summary>
@@ -57,7 +57,7 @@ public class XSystemUtils
 }
 
 /// <summary>
-///     Utilities class to provide better handling of system / environemnt matters.
+///     Represents a system utilities provider, handling runtime system operations.
 /// </summary>
 public class SystemUtils
     : ISystemUtils {
@@ -70,22 +70,26 @@ public class SystemUtils
     }
 
     /// <inheritdoc/>
-    public (string target, string value)? GetGlobalVar(string varKey) {
+    public string? GetGlobalVar(string varKey, out string? targetVar) {
+        targetVar = null;
+
         EnvironmentVariableTarget[] targetsSequence = [
                 EnvironmentVariableTarget.Machine,
                 EnvironmentVariableTarget.User,
                 EnvironmentVariableTarget.Process,
             ];
 
-        (string target, string value)? envVarValue = null;
+        string? envVarValue = null;
         foreach (EnvironmentVariableTarget target in targetsSequence) {
-            if(envVarValue.HasValue && !string.IsNullOrWhiteSpace(envVarValue.Value.value))
+            if (!string.IsNullOrWhiteSpace(envVarValue)) 
                 break;
 
 
-            string? value = GetVar(varKey, target);
-            if(!string.IsNullOrWhiteSpace(value))
-                envVarValue = (target.ToString(), value);
+            envVarValue = GetVar(varKey, target);
+            if (!string.IsNullOrWhiteSpace(envVarValue)) {
+                targetVar = target.ToString();
+                break;  
+            }
         }
 
         return envVarValue;
