@@ -1,4 +1,4 @@
-﻿namespace CSharp_Extension.Common.Utils.Interfaces;
+﻿namespace CSharp_Extension.Common.Utils.Abstractions.Interfaces;
 
 /// <summary>
 ///     Represents a system utilities provider, handling runtime system operations.
@@ -29,7 +29,7 @@ public interface ISystemUtils {
     /// <returns>
     ///     The variable and target value if it was found, otherwise null.
     /// </returns>
-    string? GetGlobalVar(string varKey, out string? target);
+    string? GetVar(string varKey, out string? target);
 
     /// <summary>
     ///     Sets a system environment variable.

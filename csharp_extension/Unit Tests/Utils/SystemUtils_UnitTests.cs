@@ -1,6 +1,6 @@
 ﻿using CSharp_Extension.Common;
 using CSharp_Extension.Common.Utils;
-using CSharp_Extension.Common.Utils.Interfaces;
+using CSharp_Extension.Common.Utils.Abstractions.Interfaces;
 
 namespace Unit_Tests.Utils;
 
@@ -90,7 +90,7 @@ public class SystemUtils_UnitTests {
         Assert.Equal(SystemEnvs.LAB, laboratoryEnv);
     }
 
-    [Fact(DisplayName = "[GetGlobalVar(varKey)]: Correctly gets the expected variable value from the target")]
+    [Fact(DisplayName = "[GetVar(varKey)]: Correctly gets the expected variable value from the target")]
     public void GetsGlobalVarMapped() {
         if (!OperatingSystem.IsWindows())
             return;
@@ -101,7 +101,7 @@ public class SystemUtils_UnitTests {
         _systemUtils.SetVar(_varKey, expectedValue, EnvironmentVariableTarget.User);
         _systemUtils.SetVar(_varKey, "PROCESS_VAR", EnvironmentVariableTarget.Process);
 
-        string? value = _systemUtils.GetGlobalVar(_varKey, out string? targetVar);
+        string? value = _systemUtils.GetVar(_varKey, out string? targetVar);
 
         Assert.Equal(expectedValue, value);
         Assert.Equal(expectedTarget, targetVar);

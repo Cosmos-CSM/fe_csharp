@@ -1,4 +1,4 @@
-﻿using CSharp_Extension.Common.Utils.Interfaces;
+﻿using CSharp_Extension.Common.Utils.Abstractions.Interfaces;
 using CSharp_Extension.Errors.Abstractions.Bases;
 
 namespace CSharp_Extension.Common.Utils;
@@ -68,7 +68,7 @@ public class SystemUtils
     }
 
     /// <inheritdoc/>
-    public string? GetGlobalVar(string varKey, out string? targetVar) {
+    public string? GetVar(string varKey, out string? targetVar) {
         targetVar = null;
 
         EnvironmentVariableTarget[] targetsSequence = [
