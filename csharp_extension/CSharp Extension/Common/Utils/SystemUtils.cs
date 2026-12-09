@@ -56,9 +56,7 @@ public class XSystemUtils
     }
 }
 
-/// <summary>
-///     Represents a system utilities provider, handling runtime system operations.
-/// </summary>
+/// <inheritdoc cref="ISystemUtils"/>
 public class SystemUtils
     : ISystemUtils {
 

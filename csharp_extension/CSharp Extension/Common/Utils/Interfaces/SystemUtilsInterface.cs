@@ -1,7 +1,7 @@
 ﻿namespace CSharp_Extension.Common.Utils.Interfaces;
 
 /// <summary>
-///     Contract defining utilities to provide better handling of system / environment matters.
+///     Represents a system utilities provider, handling runtime system operations.
 /// </summary>
 public interface ISystemUtils {
 
