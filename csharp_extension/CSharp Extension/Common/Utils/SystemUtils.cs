@@ -1,4 +1,4 @@
-﻿using CSharp_Extension;
+﻿using CSharp_Extension.Common.Utils.Abstractions.Interfaces;
 using CSharp_Extension.Errors.Abstractions.Bases;
 
 namespace CSharp_Extension.Common.Utils;
@@ -56,38 +56,21 @@ public class XSystemUtils
     }
 }
 
-/// <summary>
-///     Utilities class to provide better handling of system / environemnt matters.
-/// </summary>
-public static class SystemUtils {
+/// <inheritdoc cref="ISystemUtils"/>
+public class SystemUtils
+    : ISystemUtils {
 
-
-    /// <summary>
-    ///     Gets a system environment variable.
-    /// </summary>
-    /// <param name="varKey">
-    ///     Variable key.
-    /// </param>
-    /// <param name="target">
-    ///     Variable context target.
-    /// </param>
-    public static string? GetVar(string varKey, EnvironmentVariableTarget target = EnvironmentVariableTarget.Process) {
+    /// <inheritdoc/>
+    public string? GetVar(string varKey, EnvironmentVariableTarget target = EnvironmentVariableTarget.Process) {
         string? var = Environment.GetEnvironmentVariable(varKey, target);
 
         return var;
     }
 
-    /// <summary>
-    ///     Gets a variable from all the available environemnt targets, using the following order: 1. Machine, 2. User, 3. Process.
-    ///     If it doesn't get a value will fallback to the next available target, until it gets a value.
-    /// </summary>
-    /// <param name="varKey">
-    ///     Variable key.
-    /// </param>
-    /// <returns>
-    ///     Variable value.
-    /// </returns>
-    public static string? GetGlobalVar(string varKey) {
+    /// <inheritdoc/>
+    public string? GetVar(string varKey, out string? targetVar) {
+        targetVar = null;
+
         EnvironmentVariableTarget[] targetsSequence = [
                 EnvironmentVariableTarget.Machine,
                 EnvironmentVariableTarget.User,
@@ -95,49 +78,28 @@ public static class SystemUtils {
             ];
 
         string? envVarValue = null;
-        foreach (EnvironmentVariableTarget target in targetsSequence) { 
-            if(!string.IsNullOrWhiteSpace(envVarValue))
+        foreach (EnvironmentVariableTarget target in targetsSequence) {
+            if (!string.IsNullOrWhiteSpace(envVarValue)) 
                 break;
-            
+
 
             envVarValue = GetVar(varKey, target);
-            if(!string.IsNullOrWhiteSpace(envVarValue))
-                break;
+            if (!string.IsNullOrWhiteSpace(envVarValue)) {
+                targetVar = target.ToString();
+                break;  
+            }
         }
 
         return envVarValue;
     }
 
-    /// <summary>
-    ///     Sets a system environment variable.
-    /// </summary>
-    /// <param name="varKey">
-    ///     Variable key.
-    /// </param>
-    /// <param name="varValue">
-    ///     Variable value.
-    /// </param>
-    /// <param name="target">
-    ///     Environment variable target context.
-    /// </param>
-    public static void SetVar(string varKey, string? varValue, EnvironmentVariableTarget target = EnvironmentVariableTarget.Process) {
+    /// <inheritdoc/>
+    public void SetVar(string varKey, string? varValue, EnvironmentVariableTarget target = EnvironmentVariableTarget.Process) {
         Environment.SetEnvironmentVariable(varKey, varValue, target);
     }
 
-
-    /// <summary>
-    ///     Gets the current system runtime environment.
-    /// </summary>
-    /// <param name="varKey">
-    ///     System environment variable key.
-    /// </param>
-    /// <returns>
-    ///     The current system environment.
-    /// </returns>
-    /// <exception cref="XSystemUtils">
-    ///     Thrown when the given <paramref name="varKey"/> isn't found.
-    /// </exception>
-    public static SystemEnvs GetEnv(string varKey = Constants.Framework.ASPNETCORE_ENVIRONEMNT) {
+    /// <inheritdoc/>
+    public SystemEnvs GetEnv(string varKey = Constants.Framework.ASPNETCORE_ENVIRONEMNT) {
 
         string? envVarValue = GetVar(varKey);
 
