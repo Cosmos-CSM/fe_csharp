@@ -1,22 +1,18 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net8.0</TargetFramework>
         <RootNamespace>CSharp_Extension</RootNamespace>
 		<PackageId>CSharp.Extension</PackageId>
-		<Version>1.2.5</Version>
 		<Authors>Renato Urrea</Authors>
 		<Company>Cosmos (CSM)</Company>
 		<RepositoryUrl>https://github.com/Cosmos-CSM/fe_csharp</RepositoryUrl>
+
+        <TargetFramework>net11.0</TargetFramework>
+
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-		<PackageReadmeFile>CHANGELOG.md</PackageReadmeFile>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 	</PropertyGroup>
-
-	<ItemGroup>
-		<None Include="CHANGELOG.md" Pack="true" PackagePath="" />
-	</ItemGroup>
 
 </Project>
