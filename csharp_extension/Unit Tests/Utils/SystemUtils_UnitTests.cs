@@ -1,5 +1,6 @@
-﻿using CSharp_Extension;
+﻿using CSharp_Extension.Common;
 using CSharp_Extension.Common.Utils;
+using CSharp_Extension.Common.Utils.Abstractions.Interfaces;
 
 namespace Unit_Tests.Utils;
 
@@ -11,95 +12,99 @@ public class SystemUtils_UnitTests {
 
     const string _varKey = "randomVarKey";
     const string _varValue = "randomVarValue";
+    
+    readonly ISystemUtils _systemUtils;
 
-
+    public SystemUtils_UnitTests() {
+        _systemUtils = new SystemUtils();
+    }
     [Fact(DisplayName = "[GetVar(varKey)]: Correctly gets a previous store variable")]
     public void GetPreviousStoredVar() {
 
         Environment.SetEnvironmentVariable(_varKey, _varValue);
 
-        Assert.Equal(_varValue, SystemUtils.GetVar(_varKey));
+        Assert.Equal(_varValue, _systemUtils.GetVar(_varKey));
     }
 
     [Fact(DisplayName = "[SetVar(varKey, varValue)]: Correctly sets a variable and can be gathered by the system")]
     public void SetsVar() {
 
-        SystemUtils.SetVar(_varKey, _varValue);
+        _systemUtils.SetVar(_varKey, _varValue);
 
         Assert.Equal(_varValue, Environment.GetEnvironmentVariable(_varKey));
     }
 
     [Fact(DisplayName = "[GetEnv(varKey)]: Correctly gets the environment (DEVELOPMENT | DEV)")]
     public void GetsVarFromDevelopment() {
-        SystemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.DEVELOPMENT);
+        _systemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.DEVELOPMENT);
 
-        SystemEnvs developmentEnv = SystemUtils.GetEnv();
+        SystemEnvs developmentEnv = _systemUtils.GetEnv();
 
         Assert.Equal(SystemEnvs.DEV, developmentEnv);
 
-        SystemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.DEV);
-
-        SystemEnvs devEnv = SystemUtils.GetEnv();
+        _systemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.DEV);
+        SystemEnvs devEnv = _systemUtils.GetEnv();
 
         Assert.Equal(SystemEnvs.DEV, developmentEnv);
     }
 
     [Fact(DisplayName = "[GetEnv(varKey)]: Correctly gets the environment (PRODUCTION | PROD)")]
     public void GetsVarFromProd() {
-        SystemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.PRODUCTION);
+        _systemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.PRODUCTION);
 
-        SystemEnvs productionEnv = SystemUtils.GetEnv();
+        SystemEnvs productionEnv = _systemUtils.GetEnv();
 
         Assert.Equal(SystemEnvs.PROD, productionEnv);
 
-        SystemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.PROD);
-
-        SystemEnvs prodEnv = SystemUtils.GetEnv();
+        _systemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.PROD);
+        SystemEnvs prodEnv = _systemUtils.GetEnv();
 
         Assert.Equal(SystemEnvs.PROD, productionEnv);
     }
 
     [Fact(DisplayName = "[GetEnv(varKey)]: Correctly gets the environment (QUALITY | QA)")]
     public void GetsVarFromQuality() {
-        SystemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.QUALITY);
+        _systemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.QUALITY);
 
-        SystemEnvs qualityEnv = SystemUtils.GetEnv();
+        SystemEnvs qualityEnv = _systemUtils.GetEnv();
 
         Assert.Equal(SystemEnvs.QA, qualityEnv);
 
-        SystemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.QA);
-
-        SystemEnvs qaEnv = SystemUtils.GetEnv();
+        _systemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.QA);
+        SystemEnvs qaEnv = _systemUtils.GetEnv();
 
         Assert.Equal(SystemEnvs.QA, qualityEnv);
     }
 
     [Fact(DisplayName = "[GetEnv(varKey)]: Correctly gets the environment (LABORATORY | LAB)")]
     public void GetsVarFromLab() {
-        SystemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.LABORATORY);
+        _systemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.LABORATORY);
 
-        SystemEnvs laboratoryEnv = SystemUtils.GetEnv();
+        SystemEnvs laboratoryEnv = _systemUtils.GetEnv();
 
         Assert.Equal(SystemEnvs.LAB, laboratoryEnv);
 
-        SystemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.LAB);
-
-        SystemEnvs labEnv = SystemUtils.GetEnv();
+        _systemUtils.SetVar(Constants.Framework.ASPNETCORE_ENVIRONEMNT, Constants.Environments.LAB);
+        SystemEnvs labEnv = _systemUtils.GetEnv();
 
         Assert.Equal(SystemEnvs.LAB, laboratoryEnv);
     }
 
-    [Fact(DisplayName = "[GetGlobalVar(varKey)]: Correctly gets the expected variable value from the target")]
+    [Fact(DisplayName = "[GetVar(varKey)]: Correctly gets the expected variable value from the target")]
     public void GetsGlobalVarMapped() {
         if (!OperatingSystem.IsWindows())
             return;
 
         string expectedValue = "USER_VAR";
-
+        string expectedTarget = EnvironmentVariableTarget.User.ToString();
         // --> First we want to get from User not Process
-        SystemUtils.SetVar(_varKey, expectedValue, EnvironmentVariableTarget.User);
-        SystemUtils.SetVar(_varKey, "PROCESS_VAR", EnvironmentVariableTarget.Process);
+        _systemUtils.SetVar(_varKey, expectedValue, EnvironmentVariableTarget.User);
+        _systemUtils.SetVar(_varKey, "PROCESS_VAR", EnvironmentVariableTarget.Process);
 
-        Assert.Equal(expectedValue, SystemUtils.GetGlobalVar(_varKey));
+        string? value = _systemUtils.GetVar(_varKey, out string? targetVar);
+
+        Assert.Equal(expectedValue, value);
+        Assert.Equal(expectedTarget, targetVar);
+
     }
 }
