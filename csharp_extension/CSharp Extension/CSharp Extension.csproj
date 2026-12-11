@@ -1,22 +1,21 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    <PropertyGroup>
+	<PropertyGroup>
 		<Version>$(GitVersion)</Version>
+		<RootNamespace>CSharp_Extension</RootNamespace>
 		<PackageId>CSharp.Extension</PackageId>
-        <RootNamespace>CSharp_Extension</RootNamespace>
+		<Authors>Renato Urrea</Authors>
+		<Company>Cosmos (CSM)</Company>
 		<RepositoryUrl>https://github.com/Cosmos-CSM/fe_csharp</RepositoryUrl>
 
-        <TargetFramework>net8.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<PackageDescription>Framework extension for C# language. Providing common language enhanced utils and tools</PackageDescription>
 
-		<Authors>Renato Urrea</Authors>
-		<Company>Cosmos (CSM)</Company>
-
-        <Nullable>enable</Nullable>
-        <IsPackable>true</IsPackable>
-		<ImplicitUsings>enable</ImplicitUsings>
 	</PropertyGroup>
+
 </Project>

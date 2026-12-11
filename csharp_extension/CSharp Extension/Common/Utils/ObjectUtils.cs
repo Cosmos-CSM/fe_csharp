@@ -1,36 +1,39 @@
 ﻿using System.Reflection;
 
+using CSharp_Extension.Common.Utils.Abstractions.Interfaces;
+using CSharp_Extension.Errors;
+
 namespace CSharp_Extension.Common.Utils;
 
 
-/// <summary>
-///     Provides utlity methods for objects handling.
-/// </summary>
-public static class ObjectUtils {
+/// <inheritdoc cref="IObjectUtils"/>
+public class ObjectUtils
+    : IObjectUtils {
 
-    /// <summary>
-    ///     Clones the current object into a new instance with the same property values.
-    /// </summary>
-    /// <param name="obj">
-    ///     Object reference to be cloned.
-    /// </param>
-    /// <returns>
-    ///     Cloned <typeparamref name="TObject"/> instance.
-    /// </returns>
-    public static TObject Clone<TObject>(TObject obj) {
-        if(obj is null) 
+    /// <inheritdoc/>
+    public TObject Clone<TObject>(TObject obj) {
+        if (obj is null)
             return obj;
 
         Type objType = typeof(TObject);
 
         TObject? Cloned = (TObject?)Activator.CreateInstance(objType)
-            ?? throw new Exception("PENDING WRONG ACTIVATION");
+            ?? throw new ReflectionError(
+                    "Failed to activate instance",
+                    @event: ReflectionErrorEvents.INSTANCE_ACTIVATION_FAILED,
+                    data: new Dictionary<string, object?> {
+                        { nameof(objType), objType.FullName  },
+                    }
+                );
+
         PropertyInfo[] ObjectPropertiesInfo = objType.GetProperties();
         foreach (PropertyInfo PropertyInfo in ObjectPropertiesInfo) {
             object? OriginalValue = PropertyInfo.GetValue(obj);
             PropertyInfo.SetValue(Cloned, OriginalValue);
         }
 
-        return Cloned.GetHashCode() == obj?.GetHashCode() ? throw new Exception("Same hash detected along clonation, fatal error.") : Cloned;
+        return Cloned.GetHashCode() == obj?.GetHashCode()
+            ? throw new SystemError("Duplicated instance hashcodes found")
+            : Cloned;
     }
 }

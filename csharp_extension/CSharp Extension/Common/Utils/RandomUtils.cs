@@ -1,21 +1,15 @@
-﻿namespace CSharp_Extension.Common.Utils;
+﻿using CSharp_Extension.Common.Utils.Abstractions.Interfaces;
 
-/// <summary>
-///     Provide randomization utility methods.
-/// </summary>
-public static class RandomUtils {
+namespace CSharp_Extension.Common.Utils;
+
+/// <inheritdoc cref="IRandomUtils"/>
+public class RandomUtils
+    : IRandomUtils {
+
     private static readonly Random Randomizer = new();
 
-    /// <summary>
-    ///     Gets a randomized string.
-    /// </summary>
-    /// <param name="size">
-    ///     String size
-    /// </param>
-    /// <returns>
-    ///     A randomized string.
-    /// </returns>
-    public static string String(int size) {
+    /// <inheritdoc/>
+    public string String(int size) {
         char[] letters = new char[size];
         for (int i = 0; i < size; i++) {
             int code = Randomizer.Next(65, 91);
