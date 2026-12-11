@@ -1,5 +1,7 @@
 ﻿using System.Text.Json;
 
+using CSharp_Extension.Common.Utils.Abstractions.Interfaces;
+using CSharp_Extension.Errors;
 using CSharp_Extension.Errors.Abstractions.Interfaces;
 
 using Detail = System.Collections.Generic.KeyValuePair<string, object?>;
@@ -7,27 +9,12 @@ using Details = System.Collections.Generic.Dictionary<string, object?>;
 
 namespace CSharp_Extension.Common.Utils;
 
-/// <summary>
-///     Provides utils methods related with the .Net Console integration.
-/// </summary>
-public static class ConsoleUtils {
+/// <inheritdoc cref="IConsoleUtils"/>
+public class ConsoleUtils
+    : IConsoleUtils {
 
-    /// <summary>
-    ///     Writes into the system console.
-    /// </summary>
-    /// <param name="severity"> 
-    ///     Message severity.
-    /// </param>
-    /// <param name="title">
-    ///     Message title.
-    /// </param>
-    /// <param name="color">
-    ///     Foreground message color.
-    /// </param>
-    /// <param name="details">
-    ///     Details about the message.
-    /// </param>
-    public static void Write(string severity, string title, ConsoleColor color, Details? details = null) {
+    /// <inheritdoc/>
+    public void Write(string severity, string title, ConsoleColor color, Details? details = null) {
         string msgBody = $"[{DateTime.UtcNow}] ({severity}): {title}";
 
         if (details != null) {
@@ -40,87 +27,42 @@ public static class ConsoleUtils {
         Restore();
     }
 
-    /// <summary>
-    ///     Writes an Announce severity console message.
-    /// </summary>
-    /// <param name="title"> 
-    ///     Message title.
-    /// </param>
-    /// <param name="details">
-    ///     Message details.
-    /// </param>
-    public static void Announce(string title, Details? details = null) {
+    /// <inheritdoc/>
+    public void Announce(string title, Details? details = null) {
         Write("Announce", title, ConsoleColor.Cyan, details);
     }
 
-    /// <summary>
-    ///     Writes a Note severity console message.
-    /// </summary>
-    /// <param name="title"> 
-    ///     Message title.
-    /// </param>
-    /// <param name="details">
-    ///     Message details.
-    /// </param>
-    public static void Note(string title, Details? details = null) {
+    /// <inheritdoc/>
+    public void Note(string title, Details? details = null) {
         Write("Note", title, ConsoleColor.White, details);
     }
 
-    /// <summary>
-    ///     Writes a Success severity console message.
-    /// </summary>
-    /// <param name="title"> 
-    ///     Message title.
-    /// </param>
-    /// <param name="details">
-    ///     Message details.
-    /// </param>
-    public static void Success(string title, Details? details = null) {
+    /// <inheritdoc/>
+    public void Success(string title, Details? details = null) {
         Write("Success", title, ConsoleColor.DarkGreen, details);
     }
 
-    /// <summary>
-    ///     Writes a Warning severity console message.
-    /// </summary>
-    /// <param name="title"> 
-    ///     Message title.
-    /// </param>
-    /// <param name="details">
-    ///     Message details.
-    /// </param>
-    public static void Warning(string title, Details? details = null) {
+    /// <inheritdoc/>   
+    public void Warning(string title, Details? details = null) {
         Write("Warning", title, ConsoleColor.DarkYellow, details);
     }
 
-    /// <summary>
-    ///     Writes an Error severity console message.
-    /// </summary>
-    /// <param name="title"> 
-    ///     Message title.
-    /// </param>
-    /// <param name="details">
-    ///     Message details.
-    /// </param>
-    public static void Error(string title, Details? details = null) {
+    /// <inheritdoc/>
+    public void Error(string title, Details? details = null) {
         Write("Error", title, ConsoleColor.DarkRed, details);
     }
 
-    /// <summary>
-    ///     Writes an Error severity console message.
-    /// </summary>
-    /// <param name="exception">
-    ///     Exception to write down into the console.
-    /// </param>
-    public static void Exception(IError exception) {
+    /// <inheritdoc/>
+    public void Error(IError error) {
         Write(
             "Exception",
-            exception.Message,
+            error.Message,
             ConsoleColor.DarkRed,
             new Details {
-                    { "Message", exception.Message },
-                    { "Thrower", exception.GetType() },
-                    { "Data", exception.Data },
-                    { "Trace", exception.StackTrace?.ToString() },
+                    { "Message", error.Message },
+                    { "Thrower", error.GetType() },
+                    { "Data", error.Data },
+                    { "Trace", error.StackTrace?.ToString() },
                 }
             );
     }
@@ -148,9 +90,10 @@ public static class ConsoleUtils {
             object? content = detail.Value;
             try {
                 string objectContent = JsonSerializer.Serialize(content);
-                Details castedDetails = JsonSerializer.Deserialize<Details>(objectContent) ?? throw new Exception();
-                string newObjectFormat = $"{depthIndent}[{key}]:";
-                Console.WriteLine(newObjectFormat);
+                Details castedDetails = JsonSerializer.Deserialize<Details>(objectContent)
+                    ?? throw new SystemError("Failed to deserialize message details");
+
+                detailsBody += $"\n{depthIndent}[{key}]:";
                 detailsBody += BuildDetailsBody(depthLevel + 1, $"{depthIndent}\t", color, castedDetails);
             } catch {
                 detailsBody += $"\n{depthIndent}[{key}]: {content}";
